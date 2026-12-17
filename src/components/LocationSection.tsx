@@ -77,6 +77,20 @@ function AddressCol() {
   );
 }
 
+function KakaoButton() {
+  return (
+    <a
+      href={KAKAO_OPEN_CHAT_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center whitespace-nowrap px-2 py-1 text-[11.5px] font-semibold transition-opacity hover:opacity-85"
+      style={{ background: '#FEE500', color: '#191919', borderRadius: 3 }}
+    >
+      부재중 시 오픈카톡 문의
+    </a>
+  );
+}
+
 function ContactCol() {
   return (
     <div>
@@ -91,15 +105,7 @@ function ContactCol() {
             <p className="text-[11px] text-gray-400 mb-0.5">전화</p>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <p className="text-[13.5px] font-medium text-gray-800 whitespace-nowrap">{CONTACT.phone}</p>
-              <a
-                href={KAKAO_OPEN_CHAT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center whitespace-nowrap px-2 py-1 text-[11.5px] font-semibold transition-opacity hover:opacity-85"
-                style={{ background: '#FEE500', color: '#191919', borderRadius: 3 }}
-              >
-                부재중 시 오픈카톡 문의
-              </a>
+              <KakaoButton />
             </div>
           </div>
         </div>
@@ -111,7 +117,10 @@ function ContactCol() {
           </svg>
           <div>
             <p className="text-[11px] text-gray-400 mb-0.5">관장님 연락처</p>
-            <p className="text-[13.5px] font-medium text-gray-800">{CONTACT.mobile}</p>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <p className="text-[13.5px] font-medium text-gray-800 whitespace-nowrap">{CONTACT.mobile}</p>
+              <KakaoButton />
+            </div>
           </div>
         </div>
         <div className="flex items-start gap-3">
