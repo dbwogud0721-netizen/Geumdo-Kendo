@@ -1,5 +1,5 @@
 import PageHeader from '@/components/PageHeader';
-import { SCHEDULE_TABLE, SCHEDULE_NOTE, REGISTRATION_HOURS, CONTACT } from '@/lib/data';
+import { SCHEDULE_TABLE, SCHEDULE_NOTE, REGISTRATION_HOURS, CONTACT, KAKAO_OPEN_CHAT_URL } from '@/lib/data';
 
 export const metadata = { title: '온라인 접수실 | 금도검도관' };
 
@@ -64,6 +64,18 @@ export default function SchedulePage() {
                   ))}
                 </div>
               </div>
+              <a
+                href={KAKAO_OPEN_CHAT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold transition-opacity hover:opacity-85"
+                style={{ background: '#FEE500', color: '#191919', borderRadius: 3 }}
+              >
+                <svg viewBox="0 0 20 20" className="w-4 h-4 shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d="M10 2C5.03 2 1 5.19 1 9.1c0 2.44 1.48 4.6 3.74 5.87l-.9 3.3a.3.3 0 0 0 .45.33L8.4 16.4c.52.07 1.06.1 1.6.1 4.97 0 9-3.19 9-7.1C19 5.19 14.97 2 10 2z" />
+                </svg>
+                카카오톡 오픈채팅으로 문의하기
+              </a>
             </div>
           </div>
         </div>
