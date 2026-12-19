@@ -109,3 +109,14 @@ export async function queryCollection<T>(
     return [];
   }
 }
+
+// 문서 하나 읽기. 없으면 null.
+export async function getDocument<T>(collectionId: string, id: string): Promise<T | null> {
+  const res = await fetch(`${BASE}/${collectionId}/${encodeURIComponent(id)}?key=${API_KEY}`, {
+    cache: 'no-store',
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`문서 읽기 실패 (HTTP ${res.status})`);
+  const doc: { fields?: Record<string, FsRawValue> } = await res.json();
+  return parseFields(doc.fields || {}) as T;
+}

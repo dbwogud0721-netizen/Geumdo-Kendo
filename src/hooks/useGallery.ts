@@ -114,7 +114,21 @@ export function useGallery(initialItems?: GalleryItem[]) {
   }, []);
 
   const deleteImage = useCallback(async (item: GalleryItem): Promise<void> => {
-    // Cloudinary 원본은 무료 보관소에 남음(서명 삭제 필요). 목록(Firestore)에서만 제거.
+    // 1) Cloudinary 원본 삭제 (서버에서 비밀키로 서명). 목록 문서를 보고 지우므로 문서 삭제보다 먼저.
+    //    실패해도 목록 삭제는 계속 진행한다.
+    if (item.storagePath) {
+      try {
+        const res = await fetch('/api/gallery/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: item.id }),
+        });
+        if (!res.ok) console.warn('[useGallery] Cloudinary 원본 삭제 실패:', await res.text());
+      } catch (e) {
+        console.warn('[useGallery] Cloudinary 원본 삭제 요청 실패:', (e as Error).message);
+      }
+    }
+    // 2) 목록(Firestore)에서 제거
     await withTimeout(deleteDoc(doc(db, 'gallery', item.id)), 30000);
     setItems(prev => {
       const next = prev.filter(i => i.id !== item.id);
