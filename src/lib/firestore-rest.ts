@@ -120,3 +120,27 @@ export async function getDocument<T>(collectionId: string, id: string): Promise<
   const doc: { fields?: Record<string, FsRawValue> } = await res.json();
   return parseFields(doc.fields || {}) as T;
 }
+
+// field == value 인 문서 id 목록 (최대 limitCount개). 실패하면 예외.
+export async function findIdsWhere(
+  collectionId: string,
+  field: string,
+  value: string,
+  limitCount = 5
+): Promise<string[]> {
+  const res = await fetch(`${BASE}:runQuery?key=${API_KEY}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId }],
+        where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } },
+        limit: limitCount,
+      },
+    }),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`조회 실패 (HTTP ${res.status})`);
+  const results: Array<{ document?: { name: string } }> = await res.json();
+  return results.filter((r) => r.document).map((r) => r.document!.name.split('/').pop()!);
+}

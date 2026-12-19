@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { getDocument } from '@/lib/firestore-rest';
+import { getDocument, findIdsWhere } from '@/lib/firestore-rest';
 
 // 갤러리 사진의 Cloudinary 원본 삭제.
 // 클라이언트가 보낸 public_id를 그대로 믿지 않고, 갤러리 목록(Firestore)에 실제로 있는 사진의
@@ -30,6 +30,19 @@ export async function POST(req: NextRequest) {
   }
   const publicId = item.storagePath;
   if (!publicId) return NextResponse.json({ ok: true, skipped: true });
+
+  // 같은 파일 이름으로 다시 올리면 같은 원본을 여러 사진이 함께 쓴다.
+  // 다른 사진이 아직 이 원본을 쓰고 있으면 원본은 남겨 둔다.
+  try {
+    const users = await findIdsWhere('gallery', 'storagePath', publicId);
+    if (users.some((other) => other !== id)) {
+      console.info('[gallery/delete] 다른 사진이 같은 원본을 사용 중이라 원본 유지', { id, publicId });
+      return NextResponse.json({ ok: true, skipped: 'shared' });
+    }
+  } catch (e) {
+    console.info('[gallery/delete] 공유 여부 확인 실패, 원본 유지', { id, publicId, error: (e as Error).message });
+    return NextResponse.json({ ok: true, skipped: 'check-failed' });
+  }
 
   const timestamp = Math.floor(Date.now() / 1000);
   // 서명: 파라미터를 알파벳 순으로 이어 붙이고 비밀키를 더해 SHA-1
