@@ -62,3 +62,11 @@ export function uploadToCloudinary(
     xhr.send(fd);
   });
 }
+
+// 목록용 썸네일 주소. Cloudinary 이미지면 가로 400px, 4:3 비율로 줄인 사본을 받아온다.
+// 사본은 처음 한 번만 만들어지고 이후엔 캐시되어, 원본(최대 1600px)을 매번 보내는 것보다 전송량이 크게 줄어든다.
+// Cloudinary 주소가 아니면 원래 주소를 그대로 돌려준다.
+export function thumbnailUrl(url: string): string {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return url;
+  return url.replace('/image/upload/', '/image/upload/c_fill,w_400,h_300,q_auto,f_auto/');
+}

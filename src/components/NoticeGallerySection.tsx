@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { thumbnailUrl } from '@/lib/cloudinary';
 
 interface Notice { id: string; category: string; title: string; date: string; }
 interface GalleryItem { id: string; url: string; label: string; }
@@ -101,7 +102,7 @@ function RealGallery({ items }: { items: GalleryItem[] }) {
         <Link href="/gallery" key={item.id} className="block group">
           <div className="overflow-hidden" style={{ aspectRatio: '4/3' }}>
             <img
-              src={item.url}
+              src={thumbnailUrl(item.url)}
               alt={item.label}
               loading="lazy"
               decoding="async"

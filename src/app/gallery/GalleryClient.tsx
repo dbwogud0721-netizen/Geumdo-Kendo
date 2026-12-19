@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { useGallery, GalleryItem } from '@/hooks/useGallery';
 import Pagination from '@/components/Pagination';
+import { thumbnailUrl } from '@/lib/cloudinary';
 
 const MAX_MB = 20;
 
@@ -180,8 +181,12 @@ export default function GalleryClient({ initialPhotos }: { initialPhotos?: Galle
                   onClick={() => setZoom(item)}
                 >
                   <img
-                    src={item.url}
+                    src={thumbnailUrl(item.url)}
                     alt={item.label ?? '사진'}
+                    onError={(e) => {
+                      // 썸네일을 못 받으면 원본으로 다시 시도
+                      if (e.currentTarget.src !== item.url) e.currentTarget.src = item.url;
+                    }}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
