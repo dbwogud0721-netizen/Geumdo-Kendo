@@ -24,7 +24,10 @@ export async function POST(req: NextRequest) {
   }
 
   const item = await getDocument<{ storagePath?: string }>('gallery', id);
-  if (!item) return NextResponse.json({ ok: false, error: '없는 사진' }, { status: 404 });
+  if (!item) {
+    console.info('[gallery/delete] 목록에 없는 사진', { id });
+    return NextResponse.json({ ok: false, error: '없는 사진' }, { status: 404 });
+  }
   const publicId = item.storagePath;
   if (!publicId) return NextResponse.json({ ok: true, skipped: true });
 
@@ -47,6 +50,7 @@ export async function POST(req: NextRequest) {
     cache: 'no-store',
   });
   const data = (await res.json().catch(() => ({}))) as { result?: string; error?: { message?: string } };
+  console.info('[gallery/delete]', { id, publicId, status: res.status, result: data.result, error: data.error?.message });
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: data.error?.message || `HTTP ${res.status}` }, { status: 502 });
   }
