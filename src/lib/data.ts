@@ -24,6 +24,19 @@ export const FEATURES = [
   },
 ] as const;
 
+export const SCHEDULE_TABLE = [
+  { label: '1부', time: '2:00 ~ 2:50', duration: '50분' },
+  { label: '2부', time: '3:00 ~ 3:50', duration: '50분' },
+  { label: '3부', time: '4:30 ~ 5:20', duration: '50분' },
+  { label: '4부', time: '6:00 ~ 6:50', duration: '50분' },
+  { label: '5부', time: '8:00 ~ 8:50', duration: '50분', note: '화, 목 제외' },
+  { label: '토', time: '오전 10:30 ~ 12:00', duration: '90분' },
+] as const;
+
+export const SCHEDULE_NOTE = '* 화요일, 목요일은 4부가 마지막 수업입니다.';
+
+export const REGISTRATION_HOURS = ['평일 14:00 - 20:50', '토요일 10:30 - 12:00'] as const;
+
 export const SCHEDULE = [
   '2시부 ~ 2시 50분',
   '3시부 ~ 3시 50분',
