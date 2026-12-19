@@ -64,7 +64,7 @@ export default function SchedulePage() {
                   ))}
                 </div>
               </div>
-              <p className="mt-5 text-sm font-semibold text-navy-900">일일체험 예약 가능합니다</p>
+              <p className="mt-5 text-sm font-semibold text-navy-900">일일 무료 체험 가능</p>
               <a
                 href={KAKAO_OPEN_CHAT_URL}
                 target="_blank"
