@@ -64,11 +64,12 @@ export default function SchedulePage() {
                   ))}
                 </div>
               </div>
+              <p className="mt-5 text-sm font-semibold text-navy-900">일일체험 예약 가능합니다</p>
               <a
                 href={KAKAO_OPEN_CHAT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold transition-opacity hover:opacity-85"
+                className="mt-2 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold transition-opacity hover:opacity-85"
                 style={{ background: '#FEE500', color: '#191919', borderRadius: 3 }}
               >
                 <svg viewBox="0 0 20 20" className="w-4 h-4 shrink-0" fill="currentColor" aria-hidden="true">
