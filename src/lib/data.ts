@@ -69,7 +69,7 @@ export const GALLERY = [
 export const CONTACT = {
   phone: '02-971-5358',
   mobile: '010-3100-6851',
-  hours: ['평일 15:00 - 22:00', '토요일 10:00 - 16:00'],
+  hours: ['평일 14:00 - 20:50', '토요일 10:30 - 12:00'],
 } as const;
 
 export const ADDRESS = {
